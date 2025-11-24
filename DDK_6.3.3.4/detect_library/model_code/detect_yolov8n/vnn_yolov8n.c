@@ -239,33 +239,36 @@ vsi_nn_graph_t * vnn_CreateYolov3
  -----------------------------------------*/
     attr.dtype.fmt = VSI_NN_DIM_FMT_NCHW;
     /* @attach_Conv_Conv_134/out0_0:out0 */
-    attr.size[0] = 144;
+    attr.size[0] = 80;
     attr.size[1] = 80;
-    attr.size[2] = 80;
+    attr.size[2] = 144;
     attr.size[3] = 1;
     attr.dim_num = 4;
-    attr.dtype.fl = 2;
-    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_DFP;
+    attr.dtype.scale = 0.139367;
+    attr.dtype.zero_point = 156;
+    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_AFFINE_ASYMMETRIC;
     NEW_NORM_TENSOR(norm_tensor[0], attr, VSI_NN_TYPE_INT8);
 
     /* @attach_Concat_Concat_202/out0_1:out0 */
-    attr.size[0] = 144;
+    attr.size[0] = 40;
     attr.size[1] = 40;
-    attr.size[2] = 40;
+    attr.size[2] = 144;
     attr.size[3] = 1;
     attr.dim_num = 4;
-    attr.dtype.fl = 1;
-    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_DFP;
+    attr.dtype.scale = 0.161709;
+    attr.dtype.zero_point = 183;
+    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_AFFINE_ASYMMETRIC;
     NEW_NORM_TENSOR(norm_tensor[1], attr, VSI_NN_TYPE_INT8);
 
     /* @attach_Concat_Concat_219/out0_2:out0 */
-    attr.size[0] = 144;
+    attr.size[0] = 20;
     attr.size[1] = 20;
-    attr.size[2] = 20;
+    attr.size[2] = 144;
     attr.size[3] = 1;
     attr.dim_num = 4;
-    attr.dtype.fl = 1;
-    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_DFP;
+    attr.dtype.scale = 0.161709;
+    attr.dtype.zero_point = 187;
+    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_AFFINE_ASYMMETRIC;
     NEW_NORM_TENSOR(norm_tensor[2], attr, VSI_NN_TYPE_INT8);
 
     /* @images_221:out0 */
@@ -274,8 +277,9 @@ vsi_nn_graph_t * vnn_CreateYolov3
     attr.size[2] = 3;
     attr.size[3] = 1;
     attr.dim_num = 4;
-    attr.dtype.fl = 7;
-    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_DFP;
+    attr.dtype.scale = 0.003922;
+    attr.dtype.zero_point = 0;
+    attr.dtype.qnt_type = VSI_NN_QNT_TYPE_AFFINE_ASYMMETRIC;
     NEW_NORM_TENSOR(norm_tensor[3], attr, VSI_NN_TYPE_INT8);
 
 
